@@ -1,0 +1,35 @@
+enableArtifactCache = true
+name = "compass"
+version = "0.1.0"
+defaultTargets = ["Compass"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+# Ruler-and-compass constructions over any field; uses Ink.Geometry.Plane without graphics.
+[[lean_lib]]
+name = "Compass"
+
+# The classics drawn with `Ink` (`import Figures`). Not a default target, so `Compass` builds
+# without it; `lr build Figures`, then `lr exec -- sh -c 'lean --run Figures.lean'` writes
+# `docs/assets/*.svg` and `docs/assets/*.png`.
+[[lean_lib]]
+name = "Figures"
+
+# `Ink`: exact drawings rendered to SVG and PNG.
+[[require]]
+name = "ink"
+git = "https://github.com/alerad/lean-ink.git"
+rev = "1555e8f176ec3c1e689eabc0435b507c5c81314b"
+
+# `headline`, `#headlines`, `#audit_axioms`.
+[[require]]
+name = "headline"
+git = "https://github.com/alerad/lean-headline.git"
+rev = "be7f0691ad60a41648c61fb540a82cbf39dd89b1"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"

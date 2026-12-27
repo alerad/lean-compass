@@ -1,0 +1,5 @@
+/.lake
+# Rendered PNGs are large; the SVGs are the committed pictures.
+/docs/**/*.png
+
+.DS_Store

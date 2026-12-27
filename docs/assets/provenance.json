@@ -1,0 +1,62 @@
+[
+  {
+    "source": "Figures.lean",
+    "command": "lr exec -- sh -c 'lean --run Figures.lean'",
+    "lean": "leanprover/lean4:v4.35.0",
+    "inkHead": "4caa3171d0f728062c1c7e1df9eea1a2a5c5bc1d",
+    "input": "goldenScene, pentagonScene, pentagramScene and twinPanels",
+    "artifacts": [
+      "golden-cut.svg",
+      "pentagon.svg",
+      "pentagram.svg",
+      "twins-gallery.svg"
+    ]
+  },
+  {
+    "source": "Examples/Explore.lean",
+    "command": "lr exec -- sh -c 'lean --run Examples/Explore.lean'",
+    "lean": "leanprover/lean4:v4.35.0",
+    "inkHead": "4caa3171d0f728062c1c7e1df9eea1a2a5c5bc1d",
+    "input": "eval Pent.oracle pentProg pentGivens and transport by Pent.tau; evalTrace Pent.oracle euclidI1 on unit givens",
+    "artifacts": [
+      "twins.svg",
+      "pentagon-replay.svg",
+      "refusal.svg"
+    ]
+  },
+  {
+    "source": "Examples/Bisector.lean",
+    "command": "lr exec -- sh -c 'lean --run Examples/Bisector.lean'",
+    "inkHead": "3ebaeba9c78fe7fae8c2e6cf0fdaa4f801aeba92",
+    "input": "Compass.Bisector.story; AB = 6, AG = 5, rational coordinates, 12 fps",
+    "artifacts": [
+      "bisector.svg"
+    ],
+    "lean": "leanprover/lean4:v4.35.0"
+  },
+  {
+    "source": "Examples/Monas.lean",
+    "command": "lr exec -- sh -c 'lean --run Examples/Monas.lean'",
+    "lean": "leanprover/lean4:v4.35.0",
+    "inkHead": "9bd1f01c89f5db5cdcabd6c6934d39b073e2603e",
+    "input": "Theorem XXIII, Hamilton-Jones translation; AB = 1; A = (0,0), B = (0,1), third given (1,0)",
+    "reference": "https://www.esotericarchives.com/dee/monad.htm",
+    "artifacts": [
+      "monas.svg",
+      "monas-construction.svg",
+      "monas-measured.svg",
+      "monas-assembly.svg",
+      "monas-reflection.svg",
+      "monas-detail.svg",
+      "monas-story.svg"
+    ]
+  },
+  {
+    "source": "Examples/Pentagon.lean",
+    "command": "lr exec -- sh -c 'lean --run Examples/Pentagon.lean'",
+    "artifacts": [
+      "g-setup.svg",
+      "g-walk.svg"
+    ]
+  }
+]
