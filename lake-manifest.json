@@ -18,10 +18,10 @@
   {
    "configFile": "lakefile.toml",
    "inherited": false,
-   "inputRev": "1555e8f176ec3c1e689eabc0435b507c5c81314b",
+   "inputRev": "f7bb657eadd4fc1a469357eb802f1bfe0258f778",
    "manifestFile": "lake-manifest.json",
    "name": "ink",
-   "rev": "1555e8f176ec3c1e689eabc0435b507c5c81314b",
+   "rev": "f7bb657eadd4fc1a469357eb802f1bfe0258f778",
    "scope": "",
    "subDir": null,
    "type": "git",

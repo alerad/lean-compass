@@ -21,7 +21,7 @@ name = "Figures"
 [[require]]
 name = "ink"
 git = "https://github.com/alerad/lean-ink.git"
-rev = "1555e8f176ec3c1e689eabc0435b507c5c81314b"
+rev = "f7bb657eadd4fc1a469357eb802f1bfe0258f778"
 
 # `headline`, `#headlines`, `#audit_axioms`.
 [[require]]
