@@ -21,6 +21,6 @@ jobs:
       - name: Build and check the manual and examples
         run: |
           lake exe cache get
-          lake build Compass Compass.Ink Figures
+          lake build Compass Compass.Ink Compass.Ink.Clock Figures
           lake env python3 Tests/Manual.py lean
           for f in Tests/*.lean Examples/*.lean; do lake env lean "$f"; done
