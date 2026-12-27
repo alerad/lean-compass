@@ -23,12 +23,6 @@ name = "ink"
 git = "https://github.com/alerad/lean-ink.git"
 rev = "f7bb657eadd4fc1a469357eb802f1bfe0258f778"
 
-# `headline`, `#headlines`, `#audit_axioms`.
-[[require]]
-name = "headline"
-git = "https://github.com/alerad/lean-headline.git"
-rev = "be7f0691ad60a41648c61fb540a82cbf39dd89b1"
-
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

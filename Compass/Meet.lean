@@ -1,7 +1,6 @@
 import Compass.Meet.LL
 import Compass.Meet.LC
 import Compass.Meet.CC
-import Headline
 
 /-!
 # Meet: where lines and circles cross
@@ -18,25 +17,38 @@ move the root `δ` to `f δ`.
 
 namespace Compass
 
-/-- **The common points of a line and a circle are the `meetLC` of the roots of `disc`.** -/
-headline on_line_circle_iff {K : Type*} [Field K] {M : Line K} {C : Circle K}
+/- **The common points of a line and a circle are the `meetLC` of the roots of `disc`.** -/
+example {K : Type*} [Field K] {M : Line K} {C : Circle K}
     (hN : M.norm2 ≠ 0) (p : Point K) :
-    M.On p ∧ C.On p ↔ ∃ δ, δ ^ 2 = disc M C ∧ p = meetLC M C δ
+    M.On p ∧ C.On p ↔ ∃ δ, δ ^ 2 = disc M C ∧ p = meetLC M C δ :=
+  on_line_circle_iff hN p
 
-/-- **The common points of two circles are the `meetCC` of the roots of `discCC`.** -/
-headline on_circle_circle_iff {K : Type*} [Field K] {C D : Circle K}
+/- **The common points of two circles are the `meetCC` of the roots of `discCC`.** -/
+example {K : Type*} [Field K] {C D : Circle K}
     (hN : (radAxis C D).norm2 ≠ 0) (p : Point K) :
-    C.On p ∧ D.On p ↔ ∃ δ, δ ^ 2 = discCC C D ∧ p = meetCC C D δ
+    C.On p ∧ D.On p ↔ ∃ δ, δ ^ 2 = discCC C D ∧ p = meetCC C D δ :=
+  on_circle_circle_iff hN p
 
-/-- **The two lines' crossing is the only common point.** -/
-headline eq_meetLL {K : Type*} [Field K] {M N : Line K} (h : Line.det M N ≠ 0) {p : Point K}
-    (hM : M.On p) (hN : N.On p) : p = meetLL M N
+/- **The two lines' crossing is the only common point.** -/
+example {K : Type*} [Field K] {M N : Line K} (h : Line.det M N ≠ 0) {p : Point K}
+    (hM : M.On p) (hN : N.On p) : p = meetLL M N :=
+  eq_meetLL h hM hN
 
-#headlines [on_meetLL_left, on_meetLL_right, on_line_meetLC, on_circle_meetLC_iff, eq_meetLC, col_meetLC, meetLL_map, meetLC_map, disc_map, meetCC_map, discCC_map]
+#check on_meetLL_left
+#check on_meetLL_right
+#check on_line_meetLC
+#check on_circle_meetLC_iff
+#check eq_meetLC
+#check col_meetLC
+#check meetLL_map
+#check meetLC_map
+#check disc_map
+#check meetCC_map
+#check discCC_map
 
 /-! Constructive: no `Classical.choice`. -/
-#headline cross_sq [propext, Quot.sound]
-#headline on_radAxis_iff [propext, Quot.sound]
-#headline norm2_radAxis [propext, Quot.sound]
+#check cross_sq
+#check on_radAxis_iff
+#check norm2_radAxis
 
 end Compass

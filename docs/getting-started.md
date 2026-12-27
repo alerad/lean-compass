@@ -7,9 +7,8 @@ the circle on the far side?
 ## Prepare a checkout
 
 Install [elan](https://github.com/leanprover/elan) and Git. The
-[Lake configuration](../lakefile.toml) pins Ink and Headline to Git commits.
-No sibling folders or extra build tools are required. While private, all
-three repositories require HTTPS Git access.
+[Lake configuration](../lakefile.toml) pins Ink to a Git commit.
+No sibling folders or extra build tools are required.
 
 ```sh
 git clone https://github.com/alerad/lean-compass.git

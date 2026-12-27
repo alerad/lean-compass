@@ -16,7 +16,7 @@ Compass proves both runs are valid. [Ink](https://github.com/alerad/lean-ink) dr
 
 ## Try the linked diagrams
 
-Install [elan](https://github.com/leanprover/elan) and Git. Lean and Mathlib are pinned to **v4.35.0**. While the repositories are private, your HTTPS Git account needs access to Compass, [Ink](https://github.com/alerad/lean-ink) and [Headline](https://github.com/alerad/lean-headline).
+Install [elan](https://github.com/leanprover/elan) and Git. Lean and Mathlib are pinned to **v4.35.0**. Lake fetches [Ink](https://github.com/alerad/lean-ink) automatically.
 
 ```sh
 git clone https://github.com/alerad/lean-compass.git

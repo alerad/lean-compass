@@ -7,4 +7,4 @@ Lean and Mathlib **v4.35.0**. [Install](docs/getting-started.md) · [Reference](
 - Write constructions as programs, evaluate crossings over exact fields and prove properties of successful realizations.
 - Compare [a pentagon and its Galois twin](docs/classics/pentagon.md) with the linked Ink viewer. Inspect a failed construction in [Explore.lean](Examples/Explore.lean).
 - Replay [instrument strokes](Examples/Bisector.lean) and visit [John Dee’s construction](docs/historical/monas.md).
-- Lake fetches pinned revisions of Ink and Headline. Existing users switching from sibling checkouts should use a fresh clone to avoid stale dependencies.
+- Lake fetches pinned revisions of Ink. Existing users switching from sibling checkouts should use a fresh clone to avoid stale dependencies.

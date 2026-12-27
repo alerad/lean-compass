@@ -6,18 +6,6 @@
   {
    "configFile": "lakefile.toml",
    "inherited": false,
-   "inputRev": "be7f0691ad60a41648c61fb540a82cbf39dd89b1",
-   "manifestFile": "lake-manifest.json",
-   "name": "headline",
-   "rev": "be7f0691ad60a41648c61fb540a82cbf39dd89b1",
-   "scope": "",
-   "subDir": null,
-   "type": "git",
-   "url": "https://github.com/alerad/lean-headline.git"
-  },
-  {
-   "configFile": "lakefile.toml",
-   "inherited": false,
    "inputRev": "f7bb657eadd4fc1a469357eb802f1bfe0258f778",
    "manifestFile": "lake-manifest.json",
    "name": "ink",

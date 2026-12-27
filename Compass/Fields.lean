@@ -2,7 +2,6 @@ import Compass.Fields.Sqrt
 import Compass.Fields.Q5
 import Compass.Fields.Pent
 import Compass.Fields.Complete
-import Headline
 
 /-!
 # Fields: where compass coordinates live
@@ -25,14 +24,23 @@ the pentagon field find every square root that exists, so refusal certifies an o
 
 namespace Compass
 
-/-- **A complete oracle for `K` climbs to a complete oracle for `K(√d)`.** -/
-headline quadSqrt_complete {K : Type*} [Field K] [DecidableEq K] {O : SqrtOracle K}
+/- **A complete oracle for `K` climbs to a complete oracle for `K(√d)`.** -/
+example {K : Type*} [Field K] [DecidableEq K] {O : SqrtOracle K}
     (hO : O.Complete) (d : K) [Fact (∀ r : K, r ^ 2 ≠ d + 0 * r)] (h2 : (2 : K) ≠ 0) :
-    (quadSqrt O d).Complete
+    (quadSqrt O d).Complete :=
+  quadSqrt_complete hO d h2
 
-#headlines [ratSqrt_complete, Q5.oracle_complete, Pent.oracle_complete]
+#check ratSqrt_complete
+#check Q5.oracle_complete
+#check Pent.oracle_complete
 
-#headlines [not_sq_five, Q5.phi_sq, Q5.conj_mk, Q5.conj_conj, not_sq_S2, Pent.phi_sq_mul_S2,
-  Pent.tau_mk, Pent.tau_s]
+#check not_sq_five
+#check Q5.phi_sq
+#check Q5.conj_mk
+#check Q5.conj_conj
+#check not_sq_S2
+#check Pent.phi_sq_mul_S2
+#check Pent.tau_mk
+#check Pent.tau_s
 
 end Compass

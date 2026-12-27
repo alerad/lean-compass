@@ -5,7 +5,6 @@ import Compass.Construction.Basic
 import Compass.Construction.Eval
 import Compass.Construction.Complete
 import Compass.Construction.Trace
-import Headline
 
 /-!
 # Construction: compass work as data
@@ -30,31 +29,34 @@ Two tools make it usable:
 
 namespace Compass
 
-/-- **A field map carries every realization to a realization of the same construction.** -/
-headline Realizes.map {K L : Type*} [Field K] [Field L] (f : K →+* L) {prog : List Step}
+/- **A field map carries every realization to a realization of the same construction.** -/
+example {K L : Type*} [Field K] [Field L] (f : K →+* L) {prog : List Step}
     {env out : List (Obj K)} (h : Realizes prog env out) :
-    Realizes prog (env.map (Obj.map f)) (out.map (Obj.map f))
+    Realizes prog (env.map (Obj.map f)) (out.map (Obj.map f)) :=
+  Realizes.map f h
 
-/-- **A successful run is a realization.** -/
-headline (axioms := [propext, Quot.sound]) eval_sound {K : Type*} [Field K] [DecidableEq K] (O : SqrtOracle K) {prog : List Step}
-    {env out : List (Obj K)} (h : eval O prog env = some out) : Realizes prog env out
+/- **A successful run is a realization.** -/
+example {K : Type*} [Field K] [DecidableEq K] (O : SqrtOracle K) {prog : List Step}
+    {env out : List (Obj K)} (h : eval O prog env = some out) : Realizes prog env out :=
+  eval_sound O h
 
-/-- **With a complete oracle, `eval` refuses only where no step can continue.** -/
-headline (axioms := [propext, Quot.sound]) eval_eq_none_iff {K : Type*} [Field K]
+/- **With a complete oracle, `eval` refuses only where no step can continue.** -/
+example {K : Type*} [Field K]
     [DecidableEq K] {O : SqrtOracle K} (hO : O.Complete) (prog : List Step) (env : List (Obj K)) :
     eval O prog env = none ↔ ∃ pre s post mid, prog = pre ++ s :: post ∧
-      eval O pre env = some mid ∧ ¬ ∃ o, StepOK mid s o
+      eval O pre env = some mid ∧ ¬ ∃ o, StepOK mid s o :=
+  eval_eq_none_iff hO prog env
 
-#headlines [StepOK.map]
+#check StepOK.map
 
 /-! Constructive: no `Classical.choice`. -/
-#headline SqrtOracle.eq_none_iff [propext, Quot.sound]
-#headline SqrtOracle.isSome_iff [propext, Quot.sound]
-#headline eval_singleton_eq_none_iff [propext, Quot.sound]
-#headline evalStep_isSome_iff [propext, Quot.sound]
-#headline realizes_nil_iff [propext, Quot.sound]
-#headline realizes_cons_iff [propext, Quot.sound]
-#headline Realizes.length_eq [propext, Quot.sound]
-#headline evalStep_sound [propext, Quot.sound]
+#check SqrtOracle.eq_none_iff
+#check SqrtOracle.isSome_iff
+#check eval_singleton_eq_none_iff
+#check evalStep_isSome_iff
+#check realizes_nil_iff
+#check realizes_cons_iff
+#check Realizes.length_eq
+#check evalStep_sound
 
 end Compass
