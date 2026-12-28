@@ -9,7 +9,7 @@ and both strokes about B share reference 4. The instruments lift at the
 end of each stroke. The proof of the construction is `Bisector.runs`;
 `Bisector.unique` explains why the arcs distinguish the two roots.
 
-[From the letter G to a star](../docs/classics/pentagon.md) · [Lean source](Pentagon.lean)
+[Constructing a pentagon and a pentagram](../docs/classics/pentagon.md) · [Lean source](Pentagon.lean)
 
 ![Two realizations of the same program](../docs/assets/twins.svg)
 

@@ -2,13 +2,10 @@ import Compass.Construction.Transport
 import Compass.Fields.Q5
 
 /-!
-# The golden cut, and its Galois twin
+# The golden cut and Galois conjugation
 
-Story: `Compass`.
-
-The construction inside the logo `G`: on the unit circle with centre `O`, take the midpoint `M` of
-the left radius and the bottom point `B`; the circle about `M` through `B` crosses the horizontal
-diameter twice.
+Let `M` be the midpoint of the left radius of the unit circle and `B` its lowest point.
+The circle centred at `M` through `B` intersects the horizontal axis in two points.
 
 * `gGivens`, `goldenCut`: givens `O, (1, 0), M, B` and the four steps (positions `6` and `7` are
   the two crossings).
@@ -16,8 +13,8 @@ diameter twice.
 * `goldenCut_runs`: the construction can be carried out in `ℚ(√5)` (checked by computation).
 * `goldenCut_complete`: every realization over `ℚ(√5)` puts `P` or `P'` at position `6`.
 * `goldenCut_twin`, `conj_P`: conjugation `√5 ↦ −√5` fixes the givens, so it carries every
-  realization to a realization, and it sends `P` to `P'`: **the two crossings of one arc are
-  Galois twins.** (Order is not transported: `P` is inside the circle, `P'` outside.)
+  realization to a realization, and it exchanges `P` and `P'`. In the chosen real embedding,
+  `P` lies inside the unit circle and `P'` outside it. Conjugation preserves incidence but not order.
 -/
 
 namespace Compass

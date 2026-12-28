@@ -51,15 +51,15 @@ th,td { vertical-align: top; text-align: left; padding: .55rem; border-bottom: 1
 <a href="#pentagon">One program, two walks</a>
 <a href="#monas">Dee’s Monas</a>
 <a href="#reference">API reference</a></nav>
-<main><article id="README"><h1>Compass · A field guide</h1>
-<p><strong>Can you draw two circles without being able to mark where they cross?</strong>
-Yes. Try Euclid’s first construction with rational coordinates. Both circles
-are easy to describe. Neither intersection has rational coordinates.</p>
-<p>Compass lets you write down the steps, run them in a chosen field, and prove
-what the result must be. Ink draws the same objects. A picture can suggest
-a crossing; the construction still has to produce its coordinates.</p>
+<main><article id="README"><h1>Compass · Ruler-and-compass constructions in Lean 4</h1>
+<p>Euclid’s first construction asks for an equilateral triangle on a given
+segment. With endpoints (0, 0) and (1, 0), both circles have equations
+over ℚ, but their intersections have coordinates (1/2, ±√3/2).</p>
+<p>Compass distinguishes the instructions of a construction from its
+realizations over a chosen field. Lean checks the geometric properties
+of those realizations. Ink draws the same objects.</p>
 <p><img alt="The same five steps around a circle, using a side and a diagonal" src="assets/twins.svg" /></p>
-<h2>Finite cycles and word equality</h2>
+<h2>Finite cycles and the word problem for ℤ</h2>
 <p><a href="articles/arithmetic-of-motion/index.html">The Arithmetic of Motion</a> asks when two words in a
 permutation and its inverse agree on every set. Section VI constructs a
 finite cycle that decides the question for a given pair. The final sections
@@ -609,13 +609,10 @@ we use both answers as compass settings.</p>
 <p><a href="#equilateral">← Euclid I.1</a> · <a href="#README">Contents</a> · <a href="#pentagon">Pentagon →</a></p></article>
 <article id="pentagon"><h1>One program, two walks</h1>
 <p><img alt="The same starting points and instructions yield a pentagon and a pentagram" src="assets/twins.svg" /></p>
-<p>Cover the right-hand picture. On the left, the compass walks around a
-circle in five equal steps and returns to the bottom point B. What would
-you have to change to draw the star instead?</p>
-<p>One answer is to keep the five corners and join every second one.
-Another is to keep <strong>all fourteen instructions</strong> and change which
-crossing you take. The second answer explains why the two pictures belong
-together.</p>
+<p>Both diagrams show realizations of the same fourteen instructions.
+A field automorphism fixes the four given points and carries the first
+realization to the second. It takes a side of the pentagon to a diagonal,
+so the order of the vertices changes.</p>
 <h2>Where the walks part company</h2>
 <p>In the <a href="#goldencut">golden cut</a>, a circle about M meets the horizontal
 line twice. The point P sits inside the unit circle. P′ is outside it.
@@ -750,38 +747,34 @@ example : nextVertex (nextVertex (nextVertex (nextVertex V1))) = V1 := by
 <p><strong>Try it.</strong> Select slot 9 in the linked inspector. Now select slot 17.
 Why do the highlighted locations disagree in the first case and agree
 in the second? Compare <code>tau_vertices</code> with the rational coordinates of B.</p>
-<h2>Paper exercise · From a round G to a star</h2>
-<p>The bar of a compass-drawn G marks a radius. Use it to recover the
-starting points above with a compass and an unmarked straightedge.</p>
-<p><img alt="A round G, its completed circle and the purple swing that locates P" src="assets/g-setup.svg" /></p>
-<p><strong>1. Make a round G.</strong> Plant the needle at <strong>O</strong>. Draw most of a circle,
-leaving a gap at the upper right. Draw the bar from O to the rightmost
-point <strong>C</strong>. That bar is a radius! Use it to finish the circle, then
-extend it left through O to <strong>A</strong>. Draw the perpendicular through O and
-call the bottom crossing <strong>B</strong>.</p>
-<p>Need a perpendicular? Open the compass from A to C. With that same opening,
-draw arcs from A and C that cross above and below the circle. Rule a line
-through their crossings.</p>
-<p><strong>2. Find M.</strong> Repeat that trick on the shorter stretch <strong>AO</strong>, this time
-using AO as your opening. The line through the crossings cuts AO exactly
-halfway. Mark that spot <strong>M</strong>.</p>
-<p><strong>3. Swing from M.</strong> Needle on M, pencil on B. Swing up to the right
-until the pencil meets the bar. Mark <strong>P</strong> there, between O and C.
-Keep B marked: you’ll use it twice in the next step.</p>
-<p><img alt="The blue opening BP transferred to the rim, five numbered corners, then a purple star" src="assets/g-walk.svg" /></p>
-<p><strong>4. Set the opening.</strong> Move the needle to <strong>B</strong> and the pencil to <strong>P</strong>.
-Keep this opening for the rest of the walk. Swing to the right until
-you hit the original circle. B is corner <strong>1</strong> and this new mark is <strong>2</strong>.
-P stays inside the circle; it isn’t a corner.</p>
-<p><strong>5. Walk the rim.</strong> Move the needle to 2. One crossing takes you back
-to 1. Choose the other one for <strong>3</strong>. Keep going to <strong>4</strong>, then <strong>5</strong>.
-One last step should land on <strong>1</strong>. Join neighbours lightly for the pentagon.</p>
-<p><strong>6. Make the star.</strong> Start at the bottom again. Skip one corner each time:</p>
-<p><strong>1 → 3 → 5 → 2 → 4 → 1</strong></p>
-<p><a href="../Examples/Pentagon.lean">Open the G example in Lean</a>. The example
-computes the frame and midpoint in coordinates. Its proof <code>setup</code> identifies
-O, C, M and B as the program inputs; the auxiliary bisectors aren’t part
-of the fourteen instructions. <code>opening</code> checks BP against the first side.</p>
+<h2>Exercise: constructing the side from a marked radius</h2>
+<p>Given a circle with centre O and marked radius OC, construct an inscribed
+regular pentagon without measuring angles.</p>
+<p><img alt="The given radius OC, the auxiliary diameter AC and the arc locating P" src="assets/g-setup.svg" /></p>
+<ol>
+<li><strong>Construct perpendicular diameters.</strong> Extend CO through O to the opposite
+   point A. With radius AC, draw arcs centred at A and C on both sides of AC.
+   The line through their intersections is the perpendicular bisector of AC.
+   Denote its lower intersection with the given circle by B.</li>
+<li><strong>Bisect AO.</strong> Repeat the construction with centres A and O and radius AO.
+   The perpendicular bisector meets AO at its midpoint M.</li>
+<li><strong>Locate P.</strong> Draw an arc centred at M through B. Its intersection with
+   the segment OC is P. The length BP is the side of the inscribed pentagon.</li>
+</ol>
+<p><img alt="The length BP transferred to the circle and the two vertex orders" src="assets/g-walk.svg" /></p>
+<ol>
+<li><strong>Transfer the length BP.</strong> Label B as vertex 1. With centre B and radius BP,
+   mark the intersection on the right of the vertical diameter as vertex 2.
+   Keeping the opening fixed, centre the compass at each successive vertex
+   and select the intersection other than the preceding vertex. The fifth
+   step returns to B. Join consecutive vertices to obtain the pentagon.</li>
+<li><strong>Compare the vertex orders.</strong> Joining alternate vertices gives the pentagram
+   <strong>1 → 3 → 5 → 2 → 4 → 1</strong>. How does this order compare with the conjugate realization?</li>
+</ol>
+<p><a href="../Examples/Pentagon.lean">The Lean example</a> computes the initial points
+in coordinates. The proof <code>setup</code> identifies O, C, M and B as program inputs;
+the auxiliary bisections precede the fourteen instructions. The proof
+<code>opening</code> verifies that BP equals the length of the first side.</p>
 <p>The diagonal walk in the table runs <strong>1 → 4 → 2 → 5 → 3 → 1</strong>. The proof <code>same_star</code> checks that reversing this list gives the path above.</p>
 <p><a href="#goldencut">← Golden cut</a> · <a href="#README">Contents</a> · <a href="#monas">Historical reconstruction →</a></p></article>
 <article id="monas"><h1>The geometry of John Dee’s <em>Monas Hieroglyphica</em> (1564)</h1>

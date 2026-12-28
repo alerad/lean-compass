@@ -9,7 +9,7 @@ example {K : Type*} [Field K] [NeZero (2 : K)] {A B : Point K}
     out[8]? = some (.pt (Point.mid A B)) :=
   midpointProg_correct h
 
-/- **An equilateral apex over any field makes `3` a square.** -/
+/- **If an equilateral triangle over a field has nonzero squared side length, then `3` is a square in that field.** -/
 example {K : Type*} [Field K] {c e X : Point K} (hce : dist2 c e ≠ 0)
     (h₁ : (Circle.through c e).On X) (h₂ : (Circle.through e c).On X) : ∃ r : K, r ^ 2 = 3 :=
   sq_three_of_equilateral hce h₁ h₂

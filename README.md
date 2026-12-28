@@ -2,17 +2,17 @@
 
 **Ruler-and-compass constructions in Lean 4.** Write down the instructions, run them in an exact field, and prove what every successful run must produce.
 
-[First construction](docs/getting-started.md) · [Illustrated manual](docs/README.md) · [Interactive examples](Examples/README.md) · [API map](docs/api.md) · [Release notes](CHANGELOG.md)
+[First construction](docs/getting-started.md) · [Illustrated manual](https://alerad.github.io/lean-compass/) · [Animated article](https://alerad.github.io/lean-compass/articles/arithmetic-of-motion/) · [Interactive examples](Examples/README.md) · [API map](docs/api.md) · [Release notes](CHANGELOG.md)
 
-## How many instructions do you need to change to turn a pentagon into a star?
+## A pentagon and a pentagram from the same construction
 
 <p align="center">
-  <img src="docs/assets/twins.svg" width="820" alt="The pentagon construction and its Galois twin, the pentagram">
+  <img src="docs/assets/twins.svg" width="820" alt="Galois-conjugate realizations of one construction: a pentagon and a pentagram">
 </p>
 
-**None.** The same fourteen instructions produce both walks. At a crossing, choose the other square root. What was a side is now a diagonal. After five steps, both walks return to B.
+The same fourteen instructions admit two Galois-conjugate realizations. In one, the compass opening is the side of a regular pentagon. In the other, it is a diagonal. Both walks return to their starting point after five steps.
 
-Compass proves both runs are valid. [Ink](https://github.com/alerad/lean-ink) draws the objects from those runs. Open the two diagrams side by side, select a point in one, and follow its counterpart in the other. [Why the walks differ](docs/classics/pentagon.md)
+Compass verifies both realizations in Lean. [Ink](https://github.com/alerad/lean-ink) draws the corresponding points and lets you compare them in a linked viewer. [Why the walks differ](docs/classics/pentagon.md)
 
 ## Try the linked diagrams
 
@@ -112,7 +112,7 @@ theorem pentagram_runs :
 | `goldenCut_complete` | The golden cut lands on `P = (1/φ, 0)` or `P' = (−φ, 0)`. |
 | `goldenCut_twin` | Conjugation `√5 ↦ −√5` carries the golden cut to itself and swaps `P` and `P'`. |
 | `pentProg_runs`, `pentagram_runs` | The pentagon and the pentagram are one construction. |
-| `sq_three_of_equilateral` | An equilateral apex over any field makes `3` a square. |
+| `sq_three_of_equilateral` | If an equilateral triangle over a field has nonzero squared side length, then `3` is a square in that field. |
 | `Pent.no_equilateral` | The pentagon field has no equilateral triangles, so Euclid I.1 is refused over it. |
 
 <p align="center">
@@ -141,7 +141,7 @@ coordinates; neither the construction machine nor the prefix proofs use screen d
 
 ## Further reading
 
-- [The Arithmetic of Motion](docs/articles/arithmetic-of-motion/README.md): when do two words in a permutation agree on every set?
+- [The Arithmetic of Motion](docs/articles/arithmetic-of-motion/README.md): finite cycles and the word problem for ℤ.
 - [Ink’s animation guide](https://github.com/alerad/lean-ink/blob/main/docs/animation.md): how to build your own moving diagrams.
 - To regenerate the static gallery, run `lake build Figures`, then `lake env lean --run Figures.lean`. This writes SVG and PNG files under `docs/assets/`.
 

@@ -3,7 +3,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Arithmetic of Motion · Compass</title>
+<title>The Arithmetic of Motion · Finite cycles and the word problem for ℤ</title>
 <style>
 :root{--ink:#192a33;--rust:#923f25;--rule:#cbd1cf;--paper:#fdfcf8}
 *{box-sizing:border-box}
@@ -157,7 +157,7 @@ function openPage(){
   $('#count').textContent=(page+1)+' / '+pages.length;
   contents.selectedIndex=page;
   $('figcaption').textContent='Fig. '+(page+1)+'. '+captions[page]+'.';
-  $('#chapter').textContent='§ '+(page+1)+' · '+(page?'The Arithmetic of Motion':'Finite cycles and word equality');
+  $('#chapter').textContent='§ '+(page+1)+' · '+(page?'The Arithmetic of Motion':'Finite cycles and the word problem for ℤ');
   $('h1').textContent=p.title;
   $('#body').replaceChildren(...p.body.split('\n\n').map(t=>{
     const el=document.createElement('p');if(t.startsWith('Theorem. ')||t.startsWith('Proof. ')){

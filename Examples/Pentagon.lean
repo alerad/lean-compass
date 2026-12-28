@@ -1,6 +1,6 @@
 import Compass.Ink
 
-/-! From a round capital G to a pentagram. The bar runs from O to C.
+/-! Constructing a pentagram from a circle with marked radius OC.
 The setup uses coordinates; the compass program starts at the golden cut. -/
 namespace Examples.Pentagon
 open Compass Ink

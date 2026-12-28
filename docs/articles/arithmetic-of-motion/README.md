@@ -1,6 +1,8 @@
 # The Arithmetic of Motion
 
-**Finite cycles and word equality.** For words u and v in one generator
+**Finite cycles and the word problem for ℤ**
+
+For words u and v in one generator
 and its inverse, reduce u v⁻¹ by cancelling adjacent inverse pairs. If the
 result has length r, agreement on the cycle of length r + 1 is equivalent
 to agreement on every pointed set with a bijection. The cycle depends
@@ -12,7 +14,7 @@ one-generator case. Section VI gives the [single-cycle test](../../../Compass/Mo
 Sections VII–VIII identify the observational quotient with the integers
 under concatenation and substitution.
 
-Open the downloaded [index.html](index.html) directly in a browser. Each page
+[Read the animated article online](https://alerad.github.io/lean-compass/articles/arithmetic-of-motion/) or open the downloaded [index.html](index.html) in a browser. Each page
 has a linkable fragment (#1 through #8). Pick an experiment to play it, or
 drag the slider. The optional drawer shows the corresponding Lean excerpt.
 

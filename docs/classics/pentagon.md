@@ -2,14 +2,10 @@
 
 ![The same starting points and instructions yield a pentagon and a pentagram](../assets/twins.svg)
 
-Cover the right-hand picture. On the left, the compass walks around a
-circle in five equal steps and returns to the bottom point B. What would
-you have to change to draw the star instead?
-
-One answer is to keep the five corners and join every second one.
-Another is to keep **all fourteen instructions** and change which
-crossing you take. The second answer explains why the two pictures belong
-together.
+Both diagrams show realizations of the same fourteen instructions.
+A field automorphism fixes the four given points and carries the first
+realization to the second. It takes a side of the pentagon to a diagonal,
+so the order of the vertices changes.
 
 ## Where the walks part company
 
@@ -112,50 +108,36 @@ example : nextVertex (nextVertex (nextVertex (nextVertex V1))) = V1 := by
 Why do the highlighted locations disagree in the first case and agree
 in the second? Compare `tau_vertices` with the rational coordinates of B.
 
-## Paper exercise · From a round G to a star
+## Exercise: constructing the side from a marked radius
 
-The bar of a compass-drawn G marks a radius. Use it to recover the
-starting points above with a compass and an unmarked straightedge.
+Given a circle with centre O and marked radius OC, construct an inscribed
+regular pentagon without measuring angles.
 
-![A round G, its completed circle and the purple swing that locates P](../assets/g-setup.svg)
+![The given radius OC, the auxiliary diameter AC and the arc locating P](../assets/g-setup.svg)
 
-**1. Make a round G.** Plant the needle at **O**. Draw most of a circle,
-leaving a gap at the upper right. Draw the bar from O to the rightmost
-point **C**. That bar is a radius! Use it to finish the circle, then
-extend it left through O to **A**. Draw the perpendicular through O and
-call the bottom crossing **B**.
+1. **Construct perpendicular diameters.** Extend CO through O to the opposite
+   point A. With radius AC, draw arcs centred at A and C on both sides of AC.
+   The line through their intersections is the perpendicular bisector of AC.
+   Denote its lower intersection with the given circle by B.
+2. **Bisect AO.** Repeat the construction with centres A and O and radius AO.
+   The perpendicular bisector meets AO at its midpoint M.
+3. **Locate P.** Draw an arc centred at M through B. Its intersection with
+   the segment OC is P. The length BP is the side of the inscribed pentagon.
 
-Need a perpendicular? Open the compass from A to C. With that same opening,
-draw arcs from A and C that cross above and below the circle. Rule a line
-through their crossings.
+![The length BP transferred to the circle and the two vertex orders](../assets/g-walk.svg)
 
-**2. Find M.** Repeat that trick on the shorter stretch **AO**, this time
-using AO as your opening. The line through the crossings cuts AO exactly
-halfway. Mark that spot **M**.
+4. **Transfer the length BP.** Label B as vertex 1. With centre B and radius BP,
+   mark the intersection on the right of the vertical diameter as vertex 2.
+   Keeping the opening fixed, centre the compass at each successive vertex
+   and select the intersection other than the preceding vertex. The fifth
+   step returns to B. Join consecutive vertices to obtain the pentagon.
+5. **Compare the vertex orders.** Joining alternate vertices gives the pentagram
+   **1 → 3 → 5 → 2 → 4 → 1**. How does this order compare with the conjugate realization?
 
-**3. Swing from M.** Needle on M, pencil on B. Swing up to the right
-until the pencil meets the bar. Mark **P** there, between O and C.
-Keep B marked: you’ll use it twice in the next step.
-
-![The blue opening BP transferred to the rim, five numbered corners, then a purple star](../assets/g-walk.svg)
-
-**4. Set the opening.** Move the needle to **B** and the pencil to **P**.
-Keep this opening for the rest of the walk. Swing to the right until
-you hit the original circle. B is corner **1** and this new mark is **2**.
-P stays inside the circle; it isn’t a corner.
-
-**5. Walk the rim.** Move the needle to 2. One crossing takes you back
-to 1. Choose the other one for **3**. Keep going to **4**, then **5**.
-One last step should land on **1**. Join neighbours lightly for the pentagon.
-
-**6. Make the star.** Start at the bottom again. Skip one corner each time:
-
-**1 → 3 → 5 → 2 → 4 → 1**
-
-[Open the G example in Lean](../../Examples/Pentagon.lean). The example
-computes the frame and midpoint in coordinates. Its proof `setup` identifies
-O, C, M and B as the program inputs; the auxiliary bisectors aren’t part
-of the fourteen instructions. `opening` checks BP against the first side.
+[The Lean example](../../Examples/Pentagon.lean) computes the initial points
+in coordinates. The proof `setup` identifies O, C, M and B as program inputs;
+the auxiliary bisections precede the fourteen instructions. The proof
+`opening` verifies that BP equals the length of the first side.
 
 The diagonal walk in the table runs **1 → 4 → 2 → 5 → 3 → 1**. The proof `same_star` checks that reversing this list gives the path above.
 

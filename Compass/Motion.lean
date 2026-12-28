@@ -9,11 +9,13 @@ namespace Compass.Motion
 /-!
 ## The Arithmetic of Motion
 
-Can a single finite cycle decide whether two words in a permutation and its inverse agree on every set? For each pair of words, we construct such a cycle.
+Five forward steps return to the starting point on a pentagon, but not on a square. A forward step followed by a backward step returns on both. How can we tell whether two sequences of steps agree for every permutation?
+
+For each pair of words we construct one finite cycle on which agreement suffices. This illustrates residual finiteness of the infinite cyclic group ℤ.
 
 A reversible system consists of a set, an origin and a bijection T. A word, or journey, is a finite sequence of steps → and ←, interpreted as T and its inverse. We observe only the endpoint.
 
-Bisect the horizontal diameter to obtain the perpendicular through O and its lower endpoint B. Bisect the left radius AO at M. An arc centred at M through B meets the right radius at P. Five chords of length BP close the pentagon. Each subtends 72° at O; no angle measurement is required.
+The first animation constructs a five-state cycle. Bisect the horizontal diameter to obtain the perpendicular through O and its lower endpoint B. Bisect the left radius AO at M. An arc centred at M through B meets the right radius at P. Five chords of length BP close the pentagon. Each subtends 72° at O; no angle measurement is required.
 -/
 
 structure System (X : Type) where

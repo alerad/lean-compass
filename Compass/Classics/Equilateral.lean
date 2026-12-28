@@ -16,7 +16,7 @@ theorem apex_cross_sq (dx dy ux uy : K) (h₁ : ux ^ 2 + uy ^ 2 = dx ^ 2 + dy ^ 
     (2 * (dx ^ 2 + dy ^ 2) + (ux ^ 2 + uy ^ 2 - (dx ^ 2 + dy ^ 2)) -
       ((ux - dx) ^ 2 + (uy - dy) ^ 2 - (dx ^ 2 + dy ^ 2))) * h₂
 
-/-- **An equilateral apex over any field makes `3` a square.** -/
+/-- **If an equilateral triangle over a field has nonzero squared side length, then `3` is a square in that field.** -/
 theorem sq_three_of_equilateral {c e X : Point K} (hce : dist2 c e ≠ 0)
     (h₁ : (Circle.through c e).On X) (h₂ : (Circle.through e c).On X) : ∃ r : K, r ^ 2 = 3 := by
   simp only [Circle.On, Circle.through, dist2] at h₁ h₂ hce

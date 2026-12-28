@@ -1,16 +1,16 @@
-# Compass · A field guide
+# Compass · Ruler-and-compass constructions in Lean 4
 
-**Can you draw two circles without being able to mark where they cross?**
-Yes. Try Euclid’s first construction with rational coordinates. Both circles
-are easy to describe. Neither intersection has rational coordinates.
+Euclid’s first construction asks for an equilateral triangle on a given
+segment. With endpoints (0, 0) and (1, 0), both circles have equations
+over ℚ, but their intersections have coordinates (1/2, ±√3/2).
 
-Compass lets you write down the steps, run them in a chosen field, and prove
-what the result must be. Ink draws the same objects. A picture can suggest
-a crossing; the construction still has to produce its coordinates.
+Compass distinguishes the instructions of a construction from its
+realizations over a chosen field. Lean checks the geometric properties
+of those realizations. Ink draws the same objects.
 
 ![The same five steps around a circle, using a side and a diagonal](assets/twins.svg)
 
-## Finite cycles and word equality
+## Finite cycles and the word problem for ℤ
 
 [The Arithmetic of Motion](articles/arithmetic-of-motion/index.html) asks when two words in a
 permutation and its inverse agree on every set. Section VI constructs a
